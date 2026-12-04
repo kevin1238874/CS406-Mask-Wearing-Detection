@@ -1,0 +1,13 @@
+model: yolo11s.pt
+imgsz: 640
+seed: 406
+epochs: 80
+patience: 18
+batch: 16
+optimizer: auto
+cos_lr: true
+mosaic: 0.30
+close_mosaic: 10
+fliplr: 0.5
+scale: 0.35
+max_det: 300

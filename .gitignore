@@ -1,0 +1,62 @@
+# =============================================================================
+# Local-only Datasets, Raw Archives, and Processed Splits (keep on machine)
+# =============================================================================
+data/downloads/
+data/raw/
+data/processed/
+data/external/
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# =============================================================================
+# Model Checkpoints, Pretrained Weights & Training Runs (keep on machine)
+# =============================================================================
+weights/
+models/
+runs/
+outputs/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.openvino_model/
+
+# =============================================================================
+# Overleaf Build Artifacts & Generated ZIPs (keep LaTeX source tracked, ignore build junk)
+# =============================================================================
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.bcf
+report/*.run.xml
+report/*.fdb_latexmk
+report/*.fls
+report/*.log
+report/*.out
+report/*.pdf
+report/*.synctex
+report/*.synctex.gz
+report/*.toc
+report/*.xdv
+
+# =============================================================================
+# Python / Virtual Environments / OS / IDE
+# =============================================================================
+.venv/
+venv/
+.local_agents/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.env
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

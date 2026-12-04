@@ -1,0 +1,235 @@
+{
+  "clipped_count": 12,
+  "clipped_boxes": [
+    {
+      "image_id": "maksssksksss5",
+      "obj_idx": 1,
+      "raw_label": "without_mask",
+      "img_w": 400,
+      "img_h": 266,
+      "original_bbox_xyxy": [
+        364.0,
+        30.0,
+        401.0,
+        66.0
+      ],
+      "clipped_bbox_xyxy": [
+        364.0,
+        30.0,
+        400.0,
+        66.0
+      ]
+    },
+    {
+      "image_id": "maksssksksss93",
+      "obj_idx": 8,
+      "raw_label": "with_mask",
+      "img_w": 400,
+      "img_h": 267,
+      "original_bbox_xyxy": [
+        388.0,
+        72.0,
+        401.0,
+        92.0
+      ],
+      "clipped_bbox_xyxy": [
+        388.0,
+        72.0,
+        400.0,
+        92.0
+      ]
+    },
+    {
+      "image_id": "maksssksksss110",
+      "obj_idx": 24,
+      "raw_label": "without_mask",
+      "img_w": 400,
+      "img_h": 267,
+      "original_bbox_xyxy": [
+        381.0,
+        14.0,
+        401.0,
+        34.0
+      ],
+      "clipped_bbox_xyxy": [
+        381.0,
+        14.0,
+        400.0,
+        34.0
+      ]
+    },
+    {
+      "image_id": "maksssksksss231",
+      "obj_idx": 14,
+      "raw_label": "with_mask",
+      "img_w": 400,
+      "img_h": 249,
+      "original_bbox_xyxy": [
+        392.0,
+        86.0,
+        401.0,
+        106.0
+      ],
+      "clipped_bbox_xyxy": [
+        392.0,
+        86.0,
+        400.0,
+        106.0
+      ]
+    },
+    {
+      "image_id": "maksssksksss251",
+      "obj_idx": 19,
+      "raw_label": "with_mask",
+      "img_w": 400,
+      "img_h": 206,
+      "original_bbox_xyxy": [
+        373.0,
+        76.0,
+        401.0,
+        114.0
+      ],
+      "clipped_bbox_xyxy": [
+        373.0,
+        76.0,
+        400.0,
+        114.0
+      ]
+    },
+    {
+      "image_id": "maksssksksss457",
+      "obj_idx": 5,
+      "raw_label": "with_mask",
+      "img_w": 400,
+      "img_h": 300,
+      "original_bbox_xyxy": [
+        389.0,
+        56.0,
+        401.0,
+        83.0
+      ],
+      "clipped_bbox_xyxy": [
+        389.0,
+        56.0,
+        400.0,
+        83.0
+      ]
+    },
+    {
+      "image_id": "maksssksksss501",
+      "obj_idx": 5,
+      "raw_label": "with_mask",
+      "img_w": 400,
+      "img_h": 255,
+      "original_bbox_xyxy": [
+        357.0,
+        65.0,
+        401.0,
+        132.0
+      ],
+      "clipped_bbox_xyxy": [
+        357.0,
+        65.0,
+        400.0,
+        132.0
+      ]
+    },
+    {
+      "image_id": "maksssksksss603",
+      "obj_idx": 98,
+      "raw_label": "with_mask",
+      "img_w": 400,
+      "img_h": 278,
+      "original_bbox_xyxy": [
+        397.0,
+        132.0,
+        401.0,
+        142.0
+      ],
+      "clipped_bbox_xyxy": [
+        397.0,
+        132.0,
+        400.0,
+        142.0
+      ]
+    },
+    {
+      "image_id": "maksssksksss603",
+      "obj_idx": 114,
+      "raw_label": "without_mask",
+      "img_w": 400,
+      "img_h": 278,
+      "original_bbox_xyxy": [
+        396.0,
+        18.0,
+        401.0,
+        23.0
+      ],
+      "clipped_bbox_xyxy": [
+        396.0,
+        18.0,
+        400.0,
+        23.0
+      ]
+    },
+    {
+      "image_id": "maksssksksss616",
+      "obj_idx": 10,
+      "raw_label": "with_mask",
+      "img_w": 400,
+      "img_h": 267,
+      "original_bbox_xyxy": [
+        394.0,
+        92.0,
+        401.0,
+        111.0
+      ],
+      "clipped_bbox_xyxy": [
+        394.0,
+        92.0,
+        400.0,
+        111.0
+      ]
+    },
+    {
+      "image_id": "maksssksksss706",
+      "obj_idx": 14,
+      "raw_label": "with_mask",
+      "img_w": 400,
+      "img_h": 267,
+      "original_bbox_xyxy": [
+        368.0,
+        162.0,
+        401.0,
+        219.0
+      ],
+      "clipped_bbox_xyxy": [
+        368.0,
+        162.0,
+        400.0,
+        219.0
+      ]
+    },
+    {
+      "image_id": "maksssksksss787",
+      "obj_idx": 7,
+      "raw_label": "with_mask",
+      "img_w": 400,
+      "img_h": 288,
+      "original_bbox_xyxy": [
+        360.0,
+        79.0,
+        401.0,
+        139.0
+      ],
+      "clipped_bbox_xyxy": [
+        360.0,
+        79.0,
+        400.0,
+        139.0
+      ]
+    }
+  ],
+  "rejected_count": 0,
+  "rejected_boxes": []
+}

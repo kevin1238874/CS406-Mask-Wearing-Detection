@@ -1,0 +1,44 @@
+{
+  "config_source": "outputs/kaggle_output/export/args.yaml",
+  "config": {
+    "model": "yolo11s.pt",
+    "pretrained": true,
+    "imgsz": 640,
+    "epochs": 80,
+    "patience": 18,
+    "batch": 16,
+    "optimizer": "auto",
+    "seed": 406,
+    "cos_lr": true,
+    "mosaic": 0.3,
+    "close_mosaic": 10,
+    "fliplr": 0.5,
+    "scale": 0.35,
+    "max_det": 300,
+    "amp": true
+  },
+  "history_source": "outputs/kaggle_output/export/results.csv",
+  "history": {
+    "first": {
+      "epoch": 1,
+      "box_loss": 1.79633,
+      "class_loss": 2.59184,
+      "dfl_loss": 1.49191,
+      "val_map50_95": 0.34779
+    },
+    "best": {
+      "epoch": 74,
+      "box_loss": 0.78368,
+      "class_loss": 0.36497,
+      "dfl_loss": 0.88364,
+      "val_map50_95": 0.6289
+    },
+    "final": {
+      "epoch": 80,
+      "box_loss": 0.77503,
+      "class_loss": 0.3647,
+      "dfl_loss": 0.88717,
+      "val_map50_95": 0.62656
+    }
+  }
+}

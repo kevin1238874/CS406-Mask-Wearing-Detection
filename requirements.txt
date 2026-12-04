@@ -1,0 +1,2 @@
+# App, training, evaluation, figures, and tests. Add .[kaggle] for the Kaggle CLI.
+-e .[app,eda,test]

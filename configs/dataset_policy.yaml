@@ -1,0 +1,31 @@
+class_mapping:
+  with_mask: 0
+  without_mask: 1
+  mask_weared_incorrect: 1
+target_names:
+  0: with_mask
+  1: without_mask
+
+split_ratios:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+seed: 406
+
+# Relative area upper bounds are exclusive. A null bound is open-ended.
+size_bins:
+  tiny: 0.001
+  small: 0.005
+  medium_large: null
+
+# Faces per image, with inclusive upper bounds.
+crowd_bins:
+  '1-5': 5
+  '6-20': 20
+  '>20': null
+
+# Keep all PNG/XML pairs. Exact MD5 and near-duplicate matches constrain splits.
+near_duplicates:
+  max_hamming_distance: 4
+  # Exclusive, measured relative to the smaller width-to-height ratio.
+  max_aspect_ratio_difference: 0.05
