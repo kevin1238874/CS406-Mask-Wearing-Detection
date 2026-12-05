@@ -251,6 +251,6 @@ def test_verify_manifest_reads_rgb_checksums_and_categories(fetcher, tmp_path):
 
 def test_acquired_external_manifest(fetcher):
     manifest = ROOT / "manifests/external_images.json"
-    if not manifest.exists():
-        pytest.skip("Wikimedia external suite has not been acquired yet")
+    if not manifest.exists() or not (ROOT / "data/external/images").is_dir():
+        pytest.skip("Wikimedia external suite images have not been acquired locally yet")
     fetcher["verify_manifest"](json.loads(manifest.read_text(encoding="utf-8")), ROOT)

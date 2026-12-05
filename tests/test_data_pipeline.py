@@ -106,6 +106,10 @@ def splits():
     return read_json("splits.json")
 
 
+@pytest.mark.skipif(
+    not (DATASET / "dataset.yaml").is_file() or not (RAW / "images").is_dir(),
+    reason="Requires local raw and prepared dataset under data/",
+)
 def test_split_integrity_and_portable_dataset_config(splits):
     membership = splits["splits"]
     groups = splits["group_mapping"]
@@ -221,6 +225,10 @@ def test_duplicate_and_clipping_audits(splits):
         assert clip_box(row["original_bbox_xyxy"], row["img_w"], row["img_h"]) == tuple(expected)
 
 
+@pytest.mark.skipif(
+    not (DATASET / "labels").is_dir() or not (RAW / "annotations").is_dir(),
+    reason="Requires local raw and prepared dataset under data/",
+)
 def test_yolo_labels_match_manifest_and_strata(splits):
     summary = read_json("dataset_summary.json")
     assert summary["raw_images"] == summary["raw_annotations"] == summary["verified_png_dimensions"] == IMAGE_COUNT

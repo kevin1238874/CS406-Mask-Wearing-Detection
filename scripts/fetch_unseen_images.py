@@ -244,6 +244,7 @@ def main() -> None:
     splits = json.loads((MANIFESTS / "splits.json").read_text(encoding="utf-8"))
     references = [(int(record["dhash"], 16), record["width"] / record["height"])
                   for record in splits["image_metadata"].values()]
+    (ROOT / "data").mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=ROOT / "data") as directory:
         staged = Path(directory)
         images = []
