@@ -291,29 +291,31 @@ tắt ở giai đoạn cuối để mô hình tinh chỉnh trên bố cục ản
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=.93\linewidth]{figures/fig03_training_curves.png}
+  \includegraphics[width=.76\linewidth]{figures/fig03_training_curves.png}
   \caption{Loss huấn luyện và các chỉ số xác thực theo epoch. Vạch đứt
-    đánh dấu checkpoint tốt nhất theo mAP@0.5:0.95 trong lịch sử huấn luyện.}
+    đánh dấu checkpoint tốt nhất theo mAP@0.5:0.95.}
   \label{fig:training}
 \end{figure}
 
-\textbf{Hội tụ và chọn checkpoint.}
-Loss phân loại train giảm từ \FirstClassLoss{} ở epoch \FirstEpoch{}
-xuống \FinalClassLoss{} ở epoch \FinalEpoch. Box loss và DFL cũng giảm,
-chậm hơn ở cuối quá trình (Hình~\ref{fig:training}). mAP@0.5:0.95 trên val
-tăng từ \FirstValAP{} lên \BestValAP{} ở epoch \BestEpoch{} rồi kết thúc ở
-\FinalValAP. Đường val dao động nhẹ ở giai đoạn cuối. Báo cáo sử dụng
-\texttt{best.pt}, lưu tại epoch \BestEpoch{} và đánh giá lại checkpoint
-đã xuất để lập Bảng~\ref{tab:official}.
+\textbf{Điều chỉnh so với mặc định Ultralytics.}
+Giữ nguyên các thiết lập chuẩn (\texttt{imgsz=640}, \texttt{batch=16},
+\texttt{optimizer=auto}, \texttt{fliplr=0,50}, \texttt{close\_mosaic=10},
+\texttt{max\_det=300}); chỉ chỉnh giảm \texttt{mosaic} ($1{,}0\to 0{,}30$)
+và \texttt{scale} ($0{,}50\to 0{,}35$) để giữ chi tiết mặt nhỏ, bật
+\texttt{cos\_lr} (\texttt{True}), đặt \texttt{epochs/patience}
+($100/100\to 80/18$, không kích hoạt dừng sớm vì đỉnh ở epoch~\BestEpoch)
+và \texttt{seed=406}. Khi suy luận, \texttt{conf} ($0{,}25\to\ChosenConf$)
+tối ưu macro-F1 val và \texttt{iou} NMS ($0{,}70\to\NmsIoU$) khớp ngưỡng chấm.
 
-\textbf{Chọn ngưỡng vận hành.}
-Trên val, hệ thống lưu dự đoán từ \RawConf{} sau NMS ở IoU \NmsIoU{}
-và quét ngưỡng tin cậy từ \MinConf{} đến \MaxConf{} với bước \StepConf.
-Các hộp dự đoán và hộp chuẩn (GT) được ghép một-một theo IoU, tức diện
-tích giao chia diện tích hợp. Bộ ghép ưu tiên đúng lớp và đủ IoU, rồi
-xét cặp sai lớp và cặp lệch vị trí. Với IoU ghép đúng tối thiểu \MatchIoU,
-ngưỡng \(\mathrm{conf}^{*}=\ChosenConf\) cho macro-F1 val cao nhất
-(\ValFone), sau đó được cố định để đánh giá test và ảnh ngoài tập.
+\textbf{Hội tụ và chọn ngưỡng vận hành.}
+Loss phân loại train giảm từ \FirstClassLoss{} xuống \FinalClassLoss{} sau
+\FinalEpoch{} epoch; mAP@0.5:0.95 val tăng từ \FirstValAP{} lên đỉnh
+\BestValAP{} ở epoch~\BestEpoch{} (\texttt{best.pt}) và kết thúc ở
+\FinalValAP{} (Hình~\ref{fig:training}). Trên val, dự đoán từ \RawConf{}
+sau NMS IoU \NmsIoU{} được quét từ \MinConf{} đến \MaxConf{} (bước
+\StepConf) bằng ghép 1--1 theo IoU (tối thiểu \MatchIoU); ngưỡng
+\(\mathrm{conf}^{*}=\ChosenConf\) đạt macro-F1 val cao nhất (\ValFone)
+và được cố định cho test cùng ảnh ngoài tập.
 
 \section{Kết quả đánh giá}
 \label{sec:results}
@@ -322,7 +324,7 @@ ngưỡng \(\mathrm{conf}^{*}=\ChosenConf\) cho macro-F1 val cao nhất
 Precision đo tỷ lệ dự đoán đúng trong các hộp dự đoán, recall đo tỷ lệ
 hộp chuẩn được tìm đúng lớp. AP là diện tích dưới đường precision--recall
 cho từng lớp, mAP lấy trung bình giữa hai lớp. Bảng~\ref{tab:official}
-báo cáo AP/mAP ở IoU 0.50 và trung bình theo dải IoU 0.50--0.95.
+báo cáo AP/mAP ở IoU 0,50 và trung bình theo dải IoU 0,50--0,95.
 AP@0.5 test của \NoMask{} thấp hơn \Mask{} \TestClassAPGap{} điểm phần trăm.
 Mức giảm từ mAP@0.5 xuống mAP@0.5:0.95 cho thấy độ nhạy với yêu cầu hộp khít hơn.
 
@@ -370,7 +372,7 @@ giải mã qua tiền xử lý, suy luận batch đơn và NMS.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=.88\linewidth]{figures/fig04_subgroup_and_pr_analysis.png}
+  \includegraphics[width=.86\linewidth]{figures/fig04_subgroup_and_pr_analysis.png}
   \caption{Ma trận nhầm lẫn và recall theo nhãn gốc, kích thước mặt và mật độ đám đông.}
   \label{fig:subgroups}
 \end{figure}
@@ -387,7 +389,7 @@ thừa. Việc đếm đúng tổng có thể che lấp lỗi ở từng khuôn 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=.77\linewidth]{figures/fig05_test_predictions.png}
+  \includegraphics[width=.76\linewidth]{figures/fig05_test_predictions.png}
   \caption{Dự đoán trên các cảnh test. Hộp xanh biểu thị \Mask{}
     và hộp đỏ biểu thị \NoMask.}
   \label{fig:predictions}
@@ -401,7 +403,7 @@ góc nhìn và tỷ lệ khuôn mặt.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=.75\linewidth]{figures/fig06_unseen_external_predictions.jpg}
+  \includegraphics[width=.74\linewidth]{figures/fig06_unseen_external_predictions.jpg}
   \caption{Dự đoán trên các ảnh Wikimedia Commons ngoài MaskFaceDataset.
     Mỗi ô hiển thị số dự đoán, tỷ lệ đeo đúng trong các mặt phát hiện
     được và ghi công ảnh nguồn.}
@@ -438,7 +440,7 @@ các tham số này để quan sát thay đổi giữa bỏ sót và báo nhầm
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=.73\linewidth]{figures/fig08_gradio_prototype_overview.png}
+  \includegraphics[width=.72\linewidth]{figures/fig08_gradio_prototype_overview.png}
   \caption{Minh họa Prototype Gradio được dựng từ đầu ra thực của
     \texttt{run\_inference}. Hình tóm lược ảnh gắn nhãn, các ảnh cắt mặt
     và trạng thái nhắc nhở do hàm trả về.}
