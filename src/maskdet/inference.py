@@ -142,16 +142,17 @@ def _load_model(progress: Progress | None):
     return _model
 
 
-def _draw_detection(draw, box, label, color, font, line_width, image_size):
+def _draw_detection(draw, box, label, color, font, line_width, image_size, show_labels=False):
     x1, y1, x2, y2 = box
     width, height = image_size
     rectangle = (x1, y1, x2 - 1, y2 - 1)
-    outer_width = min(line_width + 2, x2 - x1, y2 - y1)
-    draw.rectangle(rectangle, outline=_INK, width=outer_width)
-    draw.rectangle(rectangle, outline=color, width=min(line_width, outer_width))
+    stroke = min(line_width, x2 - x1, y2 - y1)
+    draw.rectangle(rectangle, outline=color, width=stroke)
 
+    if not show_labels:
+        return
     left, top, right, bottom = font.getbbox(label)
-    pad_x, pad_y = max(4, font.size // 3), max(2, font.size // 6)
+    pad_x, pad_y = max(3, font.size // 4), max(1, font.size // 6)
     label_width = right - left + 2 * pad_x
     label_height = bottom - top + 2 * pad_y
     x = min(x1, max(0, width - label_width))
@@ -169,6 +170,7 @@ def run_inference(
     nms_iou: float | None = None,
     imgsz: int | None = None,
     *,
+    show_labels: bool = False,
     model=None,
     progress: Progress | None = None,
 ) -> tuple[np.ndarray, dict, list[tuple[np.ndarray, str]], list[list]]:
@@ -194,9 +196,9 @@ def run_inference(
         inference_ms = (perf_counter() - start) * 1000
 
     draw = ImageDraw.Draw(original)
-    font_size = max(12, round(min(width, height) * 0.038))
+    font_size = max(11, round(min(width, height) * 0.028))
     font = ImageFont.load_default(size=font_size)
-    line_width = max(2, round(font_size / 6))
+    line_width = max(1, min(3, round(min(width, height) / 420)))
     rows, crops = [], []
     counts = dict.fromkeys(CLASSES, 0)
     for detection in prediction_boxes(result):
@@ -209,7 +211,10 @@ def run_inference(
         score = detection["conf"]
         detection_id = len(rows) + 1
         label = f"#{detection_id} {class_name} {score:.2f}"
-        _draw_detection(draw, (x1, y1, x2, y2), label, _COLORS[class_name], font, line_width, original.size)
+        _draw_detection(
+            draw, (x1, y1, x2, y2), label, _COLORS[class_name], font, line_width, original.size,
+            show_labels=show_labels,
+        )
         rows.append([
             detection_id, class_name, _STATUSES[class_name], score,
             f"[{x1},{y1},{x2},{y2}]", f"{x2 - x1}×{y2 - y1}",

@@ -95,12 +95,12 @@ def test_build_demo_and_empty_result(tmp_path, monkeypatch):
         detect = next(event for event in demo.fns.values() if event.api_name == "detect")
         image_input, *controls = detect.inputs
         assert image_input.sources == ["upload", "webcam", "clipboard"]
-        assert [control.value for control in controls] == [0.375, 0.55, 800]
+        assert [control.value for control in controls] == [0.375, 0.55, 800, False]
         assert isinstance(detect.outputs[-1], gr.Dataframe)
 
         blank = tmp_path / "blank.png"
         Image.new("RGB", (192, 128)).save(blank)
-        _, status, gallery, table = demo(str(blank), 0.375, 0.55, 800, api_name="detect")
+        _, status, gallery, table = demo(str(blank), 0.375, 0.55, 800, False, api_name="detect")
         assert "Không phát hiện khuôn mặt nào trong ảnh" in status
         assert gallery == []
         assert table["headers"] == list(inference.DETECTION_COLUMNS)

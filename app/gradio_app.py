@@ -25,6 +25,28 @@ CSS = """
 #app-header p { color: #c6ebdb; margin: 0; }
 #app-header strong { color: #8be5c6; }
 #mask-policy { padding: .45rem .8rem; border-inline-start: 3px solid #27a687; }
+.legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .85rem 1.25rem;
+    padding: .5rem .8rem;
+    border: 1px solid var(--border-color-primary);
+    border-radius: 10px;
+    background: var(--background-fill-secondary);
+    font-size: .92rem;
+}
+.legend-item { display: inline-flex; align-items: center; gap: .45rem; }
+.legend-swatch {
+    width: 15px;
+    height: 15px;
+    border-radius: 3px;
+    border: 2.5px solid;
+    background: transparent;
+    flex: none;
+}
+.legend-swatch.with-mask { border-color: #2dd5a0; }
+.legend-swatch.without-mask { border-color: #ff8076; }
 .kpi-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -70,7 +92,7 @@ def _kpis(summary):
     )
 
 
-def _detect(image, conf, nms_iou, imgsz, progress=gr.Progress()):
+def _detect(image, conf, nms_iou, imgsz, show_labels=False, progress=gr.Progress()):
     table = {"headers": list(DETECTION_COLUMNS), "data": []}
     if image is None:
         return None, '<p role="status">Vui lòng chọn ảnh để phát hiện.</p>', [], table
@@ -79,7 +101,9 @@ def _detect(image, conf, nms_iou, imgsz, progress=gr.Progress()):
         progress((0, None) if fraction is None else fraction, desc=message)
 
     try:
-        annotated, summary, gallery, rows = run_inference(image, conf, nms_iou, imgsz, progress=report_progress)
+        annotated, summary, gallery, rows = run_inference(
+            image, conf, nms_iou, imgsz, show_labels=bool(show_labels), progress=report_progress,
+        )
     except CheckpointError as error:
         status = (
             '<p role="alert"><strong>Không thể tải mô hình / Model unavailable.</strong> '
@@ -116,14 +140,18 @@ def build_demo() -> gr.Blocks:
                     conf = gr.Slider(0.05, 0.95, value=defaults["conf"], step=0.005, label="Confidence Threshold")
                     nms = gr.Slider(0.10, 0.90, value=defaults["nms_iou"], step=0.01, label="NMS Overlap IoU")
                     size = gr.Radio([512, 640, 800], value=defaults["imgsz"], label="Inference Resolution (imgsz)")
+                    show_labels = gr.Checkbox(value=False, label="Hiển thị nhãn trên ảnh / Show labels on image")
             with gr.Column(scale=2, min_width=300):
                 annotated = gr.Image(label="Ảnh kết quả / Annotated image", format="png", height=340, interactive=False)
-                kpis = gr.HTML()
-                gr.Markdown(
-                    "Lớp `without_mask` bao gồm cả người không đeo khẩu trang và người đeo khẩu trang "
-                    "sai quy cách như hở mũi / kéo xuống cằm.",
-                    elem_id="mask-policy",
+                gr.HTML(
+                    '<div class="legend-bar" aria-label="Chú thích màu khung">'
+                    '<span class="legend-item"><span class="legend-swatch with-mask"></span>'
+                    '<strong>Khung xanh (with_mask):</strong> Có đeo khẩu trang đúng</span>'
+                    '<span class="legend-item"><span class="legend-swatch without-mask"></span>'
+                    '<strong>Khung đỏ (without_mask):</strong> Không đeo / đeo sai (hở mũi, kéo xuống cằm)</span>'
+                    "</div>"
                 )
+                kpis = gr.HTML()
                 gallery = gr.Gallery(
                     label="Khuôn mặt đã cắt / Face crops", columns=4, object_fit="contain", interactive=False,
                 )
@@ -132,7 +160,7 @@ def build_demo() -> gr.Blocks:
                     label="Chi tiết phát hiện / Detections", interactive=False,
                     datatype=["number", "str", "str", "number", "str", "str"], wrap=True,
                 )
-        button.click(_detect, [image, conf, nms, size], [annotated, kpis, gallery, table], api_name="detect")
+        button.click(_detect, [image, conf, nms, size, show_labels], [annotated, kpis, gallery, table], api_name="detect")
     return demo
 
 
